@@ -3,7 +3,7 @@ window.JV = window.JV || {};
 JV.config = {
   store: "JV Impressões",
   whatsapp: "5583999227888",   // ← número com DDI+DDD, só dígitos. Ex.: "5581999999999"
-  instagram: "",  // ← link do perfil. Ex.: "https://www.instagram.com/seu_perfil". Vazio = botão não aparece.
+  instagram: "https://www.instagram.com/jvimpressoes_",  // ← link do perfil. Ex.: "https://www.instagram.com/seu_perfil". Vazio = botão não aparece.
   incluirDescontoNaMensagem: false, // true = mostra o desconto de cada produto na mensagem do WhatsApp
 };
 JV.categories = [
