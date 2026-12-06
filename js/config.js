@@ -16,5 +16,4 @@ JV.gallery = [
   { title: "Polaroids", cat: "polaroids", img: "" },
   { title: "Photocards", cat: "photocards", img: "" },
   { title: "Impressões fotográficas", cat: "impressoes", img: "" },
-  { title: "Papel e acabamento", cat: "", img: "" },
 ];
