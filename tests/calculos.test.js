@@ -9,6 +9,8 @@ const eq = (q, unit, total, saved) => { const c = JV.calc(P, q); ok(c.unit === u
 eq(1,100,100,0); eq(5,100,500,0); eq(6,90,540,60); eq(15,90,1350,150); eq(16,75,1200,400); eq(20,75,1500,500);
 eq(30,75,2250,750); eq(31,70,2170,930); eq(50,70,3500,1500); eq(51,65,3315,1785); eq(100,65,6500,3500); eq(101,60,6060,4040);
 ok(JV.calc(P, 17).next.missing === 14, "unidades que faltam"); ok(JV.range(P, 5) === "Acima de 100" && JV.range(P, 1) === "6 a 15", "rótulos de faixa");
+ok(JV.isQty("5") && JV.isQty(" 12 ") && !JV.isQty("") && !JV.isQty("0") && !JV.isQty("-1") && !JV.isQty("2.5") && !JV.isQty("abc") && !JV.isQty(JV.MAX_QTY + 1) && JV.isQty(JV.MAX_QTY), "validação estrita de quantidade");
+ok(JV.byId("polaroid").id === "polaroid" && !JV.byId("nao-existe"), "busca por id");
 ok(JV.clampQty(-3) === 1 && JV.clampQty("") === 1 && JV.clampQty(2.7) === 2 && JV.clampQty("abc") === 1 && JV.clampQty(99999) === 9999, "validação de quantidade");
 JV.products.forEach(p => { p.tiers.forEach((t, i) => { if (i) ok(t[0] > p.tiers[i - 1][0] && t[1] <= p.tiers[i - 1][1], `faixas de ${p.id} fora de ordem`); }); ok(p.tiers[0][0] === 1, `${p.id} deve começar em 1`); });
 const F = JV.products.find(p => p.id === "foto"), K = JV.products.find(p => p.id === "photocard");
