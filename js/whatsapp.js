@@ -8,6 +8,6 @@ JV.whatsappMessage = () => {
   });
   m += `\nTotal do pedido: ${JV.fmt(T.total)}`;
   if (d && T.saved) m += ` (descontos: ${JV.fmt(T.saved)})`;
-  return m + "\n\nPara concluir, informe:\nNome:\nRetirada ou entrega:\nObservações:";
+  return m + return m;
 };
 JV.whatsappUrl = text => `https://wa.me/${String(JV.config.whatsapp).replace(/\D/g, "")}${text ? "?text=" + encodeURIComponent(text) : ""}`;
