@@ -1,32 +1,22 @@
 /* INTERFACE — catálogo, calculadoras, carrinho, menu, galeria e contato. */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const qtys = {}; let cat = "all", term = "", sortBy = "padrao", openId = null, lastFocus = null, uid = 0;
-const qtyOf = id => qtys[id] || (qtys[id] = JV.products.find(p => p.id === id).defaultQty || 1);
-const validQty = v => /^\d+$/.test(String(v).trim()) && +v >= 1 && +v <= 9999;   // só inteiros de 1 a 9999
+const qtyOf = id => qtys[id] || (qtys[id] = JV.byId(id).defaultQty || 1);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const ICON = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const minPrice = p => Math.min(...p.tiers.map(t => t[1]));
+const priceNote = p => `${p.tiers.length > 1 ? "A partir de" : "Preço:"} <b>${JV.fmt(JV.cents(minPrice(p)))}</b> por ${p.unit}`;
+const flash = (el, cls, ms = 400) => { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };   // destaque temporário
 
-// Ilustração do produto em SVG (variante v muda a cor); usa as fotos de p.images quando existirem
+// Ilustração do produto (variante v muda a cor). Com fotos em p.images, mostra a foto preenchendo todo o quadro.
 const art = (p, v = 0) => {
   const images = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
-  const src = images.length ? images[v % images.length] : "";
-
-  // Se houver fotografia cadastrada, mostra a imagem diretamente.
-  if (src) {
-    return `<img class="pimg" src="${esc(src)}"
-      alt="${esc(p.name)}" loading="lazy">`;
-  }
-
+  if (images.length) return `<img class="pimg" src="${esc(images[v % images.length])}" alt="${esc(p.name)}" loading="lazy">`;
   const bg = ["#c8f56a", "#ffd1e8", "#bfe3ff"][v % 3];
-
-  // Daqui para baixo, mantenha o restante do seu código original.
-  // Coloca a foto escolhida dentro de um retângulo (x, y, largura, altura, arredondamento)
-  const pic = (x, y, w, h, r) => `<clipPath id="c-${p.id}-${v}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath><image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#c-${p.id}-${v})"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="#1d2a6b" stroke-width="2"/>`;
   const body = p.cat === "polaroids"
-    ? `<rect x="30" y="18" width="90" height="108" rx="3" fill="#fff" stroke="#1d2a6b" stroke-width="3"/>` + (src ? pic(38, 26, 74, 72, 0) : `<rect x="38" y="26" width="74" height="72" fill="#4aa3ee" stroke="#1d2a6b" stroke-width="2"/><circle cx="62" cy="50" r="8" fill="#fff"/><path d="M38 98l24-26 18 16 12-10 20 20z" fill="#5fb83a"/>`)
+    ? `<rect x="30" y="18" width="90" height="108" rx="3" fill="#fff" stroke="#1d2a6b" stroke-width="3"/><rect x="38" y="26" width="74" height="72" fill="#4aa3ee" stroke="#1d2a6b" stroke-width="2"/><circle cx="62" cy="50" r="8" fill="#fff"/><path d="M38 98l24-26 18 16 12-10 20 20z" fill="#5fb83a"/>`
     : p.cat === "photocards"
-    ? (src ? pic(38, 16, 74, 112, 10) : `<rect x="38" y="16" width="74" height="112" rx="10" fill="#fff" stroke="#1d2a6b" stroke-width="3"/><rect x="45" y="23" width="60" height="80" rx="6" fill="#ff5ea8"/><path d="M75 44l6 13 14 2-10 9 3 14-13-7-13 7 3-14-10-9 14-2z" fill="#fff"/>`)
+    ? `<rect x="38" y="16" width="74" height="112" rx="10" fill="#fff" stroke="#1d2a6b" stroke-width="3"/><rect x="45" y="23" width="60" height="80" rx="6" fill="#ff5ea8"/><path d="M75 44l6 13 14 2-10 9 3 14-13-7-13 7 3-14-10-9 14-2z" fill="#fff"/>`
     : `<rect x="28" y="30" width="94" height="84" rx="3" fill="#fff" stroke="#1d2a6b" stroke-width="3"/><path d="M40 50h70M40 62h70M40 74h50M40 86h60" stroke="#1d2a6b" stroke-width="4"/>`;
   return `<svg viewBox="15 8 120 128" role="img" aria-label="${p.name}"><rect width="150" height="144" fill="${bg}"/>${body}</svg>`;
 };
@@ -43,21 +33,21 @@ const outHTML = (p, full) => {
 const calcHTML = (p, full) => { const u = ++uid; return `<div class="calc" data-id="${p.id}" data-full="${full ? 1 : ""}">
   <label class="sr" for="q${u}">Quantidade de ${p.name}</label>
   <div class="stepper"><button type="button" data-act="dec" data-id="${p.id}" aria-label="Diminuir quantidade">−</button>
-  <input id="q${u}" type="number" inputmode="numeric" min="1" max="9999" step="1" value="${qtyOf(p.id)}" data-id="${p.id}">
+  <input id="q${u}" type="number" inputmode="numeric" min="1" max="${JV.MAX_QTY}" step="1" value="${qtyOf(p.id)}" data-id="${p.id}">
   <button type="button" data-act="inc" data-id="${p.id}" aria-label="Aumentar quantidade">+</button></div>
-  <p class="qerr" role="alert" hidden>Informe uma quantidade inteira, de 1 a 9999.</p>
+  <p class="qerr" role="alert" hidden>Informe uma quantidade inteira, de 1 a ${JV.MAX_QTY}.</p>
   <div class="out" aria-live="polite">${outHTML(p, full)}</div>
   <button type="button" class="btn" data-act="add" data-id="${p.id}">Adicionar ao carrinho</button></div>`; };
 const showErr = (box, bad) => { box.querySelector(".qerr").hidden = !bad; box.querySelector("input").setAttribute("aria-invalid", String(bad)); };
 const refresh = id => $$(`.calc[data-id="${id}"]`).forEach(el => {
   const i = el.querySelector("input"); if (document.activeElement !== i) { i.value = qtyOf(id); showErr(el, false); }
-  el.querySelector(".out").innerHTML = outHTML(JV.products.find(p => p.id === id), el.dataset.full);
+  el.querySelector(".out").innerHTML = outHTML(JV.byId(id), el.dataset.full);
 });
 
-const card = p => `<article class="win card" data-pid="${p.id}"><div class="body">
+const card = p => `<article class="win card" id="produto-${p.id}" data-pid="${p.id}"><div class="body">
   <button type="button" class="art" data-act="detail" data-id="${p.id}" aria-label="Ver detalhes de ${p.name}">${art(p)}</button>
   ${p.provisional ? '<span class="tag">preço provisório</span>' : ""}<h3>${p.name}</h3><p>${p.short}</p>
-  <p class="from">${p.tiers.length > 1 ? "A partir de" : "Preço:"} <b>${JV.fmt(JV.cents(minPrice(p)))}</b> por ${p.unit}</p>
+  <p class="from">${priceNote(p)}</p>
   ${calcHTML(p)}<button type="button" class="link" data-act="detail" data-id="${p.id}">Ver detalhes</button></div></article>`;
 
 function marks() {   // destaca no catálogo os produtos que já estão no carrinho
@@ -92,7 +82,7 @@ const drawer = on => {
 };
 const menu = on => { $(".top").classList.toggle("open", on); $("#menuBtn").setAttribute("aria-expanded", String(on)); };
 function openModal(id) {
-  const p = JV.products.find(x => x.id === id); openId = id;
+  const p = JV.byId(id); openId = id;
   const n = (p.images && p.images.length) || 1;
   $("#modalBody").innerHTML = `<div class="gal">${art(p)}<div>${Array.from({ length: n }, (_, v) => v).map(v => `<button type="button" data-act="gal" data-v="${v}" aria-label="Imagem ${v + 1}">${art(p, v)}</button>`).join("")}</div></div>
   <div><h2 id="mt">${p.name}</h2><p>${p.desc}</p><p><b>Papel:</b> ${p.paper}</p><p><b>Personalização:</b> ${p.custom}</p>${calcHTML(p, true)}</div>`;
@@ -105,25 +95,24 @@ document.addEventListener("click", e => {
   if (a === "inc" || a === "dec") { qtys[id] = JV.clampQty(qtyOf(id) + (a === "inc" ? 1 : -1)); refresh(id); }
   else if (a === "add") {
     const box = b.closest(".calc"), inp = box.querySelector("input");
-    if (!validQty(inp.value)) { showErr(box, true); inp.focus(); return; }
+    if (!JV.isQty(inp.value)) { showErr(box, true); inp.focus(); return; }
     qtys[id] = +inp.value; JV.cart.add(id, qtys[id]); renderCart();
-    b.classList.add("pop"); setTimeout(() => b.classList.remove("pop"), 400);
-    $("#cartBtn").classList.add("bump"); setTimeout(() => $("#cartBtn").classList.remove("bump"), 400);
-    toast(`Adicionado ao carrinho: ${qtys[id]} × ${JV.products.find(p => p.id === id).name}`);
+    flash(b, "pop"); flash($("#cartBtn"), "bump");
+    toast(`Adicionado ao carrinho: ${qtys[id]} × ${JV.byId(id).name}`);
   }
   else if (a === "detail") openModal(id);
   else if (a === "cinc" || a === "cdec") { JV.cart.set(id, JV.cart.lines().find(x => x.p.id === id).c.qty + (a === "cinc" ? 1 : -1)); renderCart(); }
   else if (a === "rm") { JV.cart.remove(id); renderCart(); }
-  else if (a === "gal") $(".gal > :first-child").outerHTML = art(JV.products.find(p => p.id === openId), +b.dataset.v);
+  else if (a === "gal") $(".gal > :first-child").outerHTML = art(JV.byId(openId), +b.dataset.v);
   else if (a === "cart") drawer(true);
   else if (a === "close") drawer(false);
 });
 document.addEventListener("input", e => {
   if (!e.target.matches(".calc input")) return;
-  const box = e.target.closest(".calc"), ok = validQty(e.target.value); showErr(box, !ok);
+  const box = e.target.closest(".calc"), ok = JV.isQty(e.target.value); showErr(box, !ok);
   if (ok) { qtys[e.target.dataset.id] = +e.target.value; refresh(e.target.dataset.id); }
 });
-document.addEventListener("change", e => { if (e.target.matches(".calc input") && validQty(e.target.value)) e.target.value = qtyOf(e.target.dataset.id); });   // valor inválido continua com o aviso e bloqueia o "Adicionar"
+document.addEventListener("change", e => { if (e.target.matches(".calc input") && JV.isQty(e.target.value)) e.target.value = qtyOf(e.target.dataset.id); });   // valor inválido continua com o aviso e bloqueia o "Adicionar"
 document.addEventListener("keydown", e => { if (e.key === "Escape") { if ($("#drawer").classList.contains("open")) drawer(false); menu(false); } });
 $("#backdrop").addEventListener("click", () => drawer(false));
 $("#menuBtn").addEventListener("click", () => menu(!$(".top").classList.contains("open")));
@@ -132,7 +121,14 @@ $("#modal").addEventListener("click", e => { if (e.target.id === "modal" || e.ta
 $("#search").addEventListener("input", e => { term = e.target.value; renderCatalog(); });
 $("#sort").addEventListener("change", e => { sortBy = e.target.value; renderCatalog(); });
 $("#chips").innerHTML = [{ id: "all", name: "Tudo" }, ...JV.categories].map(c => `<button type="button" class="chip${c.id === "all" ? " on" : ""}" data-cat="${c.id}" aria-pressed="${c.id === "all"}">${c.name}</button>`).join("");
-$("#chips").addEventListener("click", e => { const c = e.target.dataset.cat; if (!c) return; cat = c; $$(".chip").forEach(x => { const on = x.dataset.cat === c; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); }); renderCatalog(); });
+const setCat = c => { cat = c; $$(".chip").forEach(x => { const on = x.dataset.cat === c; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); }); renderCatalog(); };
+$("#chips").addEventListener("click", e => { if (e.target.dataset.cat) setCat(e.target.dataset.cat); });
+// Destaques: atalho compacto que leva ao cartão do produto no catálogo (sem repetir cartão, calculadora ou botão de compra)
+$("#picks").addEventListener("click", e => {
+  const a = e.target.closest("a[data-pick]"); if (!a) return; e.preventDefault();
+  term = ""; $("#search").value = ""; setCat("all");   // garante que o produto esteja visível no catálogo
+  const el = $("#produto-" + a.dataset.pick); el.scrollIntoView({ block: "center" }); flash(el, "flash", 1600);
+});
 $("#clearCart").addEventListener("click", e => {   // confirmação em dois cliques
   const b = e.currentTarget;
   if (b.dataset.sure) { clearTimeout(b.t); delete b.dataset.sure; b.textContent = "Limpar carrinho"; JV.cart.clear(); renderCart(); return; }
@@ -140,7 +136,7 @@ $("#clearCart").addEventListener("click", e => {   // confirmação em dois cliq
 });
 $("#checkout").addEventListener("click", () => { if (!JV.cart.count()) return; window.open(JV.whatsappUrl(JV.whatsappMessage()), "_blank", "noopener"); });
 
-$("#popular").innerHTML = JV.products.filter(p => p.popular).map(card).join("");
+$("#picks").innerHTML = JV.products.filter(p => p.popular).map(p => `<li><a href="#produto-${p.id}" data-pick="${p.id}"><b>${p.name}</b><span>${priceNote(p)}</span></a></li>`).join("");
 $("#tiersPromo").innerHTML = JV.products[0].tiers.map((t, i) => `<li><b>${JV.range(JV.products[0], i)}</b><span>${JV.fmt(JV.cents(t[1]))}</span></li>`).join("");
 $("#gallery").innerHTML = JV.gallery.map(g => {
   const p = JV.products.find(x => x.cat === g.cat && x.images && x.images.length), src = g.img || (p ? p.images[0] : "");
