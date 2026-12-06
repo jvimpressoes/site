@@ -41,7 +41,6 @@ footer::before{content:"";display:block;width:92px;height:56px;margin:0 auto 12p
 dialog::backdrop{background:#3b3e2faa}#drawer .win{box-shadow:0 20px 50px #0004}
 #toast{background:var(--ink);color:var(--cream);border-radius:10px}
 :focus-visible{outline-color:var(--moss)}
-@media (max-width:720px){.hero .body{max-width:none;padding-bottom:8px}.hero .win::after{content:"";position:absolute;left:58%;right:3%;top:6%;bottom:6%;background:url(../assets/images/croc.png) center/contain no-repeat;pointer-events:none}}
 /* Carrinho: botão "Remover" pequeno, como link */
 .stepper button.link{width:auto;height:auto;margin-left:10px;padding:0;border:0;border-radius:0;background:none;font-size:13px;font-weight:600;color:#4a6a30;text-decoration:underline}
 .big{font:400 20px var(--head)}
@@ -87,7 +86,9 @@ footer::before{display:none}
  #menu{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:2px;margin:0;padding:8px;background:#fffdf5;border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
  .top.open #menu{display:flex}#menu a{padding:12px 8px}
  .about{grid-template-columns:1fr}.about img{max-width:220px}
- /* ===== v3: ajustes para celular ===== */
+}
+
+/* ===== v3: ajustes para celular ===== */
 .top{top:0;margin:0 auto;width:min(1100px,100%);border-top:0;border-radius:0 0 14px 14px}
 html{scroll-padding-top:84px}section{scroll-margin-top:84px}
 dialog .win{display:flex;flex-direction:column;max-height:92vh}dialog .body{overflow:auto}
@@ -109,4 +110,10 @@ dialog .win{display:flex;flex-direction:column;max-height:92vh}dialog .body{over
 }
 #menuBtn{min-width:44px}
 .gal svg [stroke]{stroke:var(--ink)}.gal svg [fill="#4aa3ee"],.gal svg [fill="#5fb83a"],.gal svg [fill="#ff5ea8"]{fill:var(--moss)}.gal svg [fill="#c8f56a"],.gal svg [fill="#ffd1e8"],.gal svg [fill="#bfe3ff"]{fill:var(--sage)}
+
+/* HERO NO CELULAR: jacaré embaixo do texto (!important para vencer qualquer regra antiga) */
+@media (max-width:720px){
+ .hero .win::after{position:static !important;display:block !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;width:200px !important;height:120px !important;margin:0 auto 22px !important}
+ .hero .body{max-width:none !important;padding-bottom:12px !important}
+ .hero .body .btn{display:flex !important;width:100% !important;margin:8px 0 !important}
 }
