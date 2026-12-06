@@ -2,7 +2,10 @@
 window.JV = window.JV || {};
 JV.cents = v => Math.round(v * 100);
 JV.fmt = c => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-JV.clampQty = q => Math.min(9999, Math.max(1, Math.floor(Number(q)) || 1));
+JV.MAX_QTY = 9999;
+JV.clampQty = q => Math.min(JV.MAX_QTY, Math.max(1, Math.floor(Number(q)) || 1));   // normaliza para inteiro de 1 a MAX_QTY
+JV.isQty = v => /^\d+$/.test(String(v).trim()) && +v >= 1 && +v <= JV.MAX_QTY;       // validação estrita do que o cliente digita
+JV.byId = id => JV.products.find(p => p.id === id);
 JV.range = (p, i) => {            // rótulo da faixa: "6 a 15" / "Acima de 100"
   const t = p.tiers, n = t[i + 1];
   return n ? (n[0] - 1 === t[i][0] ? `${t[i][0]}` : `${t[i][0]} a ${n[0] - 1}`) : (i ? `Acima de ${t[i][0] - 1}` : `${t[i][0]} ou mais`);
