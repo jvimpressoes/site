@@ -4,12 +4,12 @@
    defaultQty: quantidade inicial na calculadora (padrão 1). "A confirmar" = preencher com a informação real. */
 window.JV = window.JV || {};
 JV.products = [
-  { id: "polaroid", cat: "polaroids", name: "Polaroids personalizadas", unit: "polaroid", popular: true, defaultQty: 10, images: ["assets/images/polaroid1.png"],
+  { id: "polaroid", cat: "polaroids", name: "Polaroids personalizadas", unit: "polaroid", popular: true, defaultQty: 10, images: ["assets/images/polaroid1.webp"],
     short: "Suas fotos impressas com a clássica moldura branca.",
     desc: "Polaroids impressas com as fotos que você enviar, no formato com moldura branca.",
     paper: "Papel fotográfico.", custom: "Depois de finalizar o pedido, combine o envio das fotos pelo WhatsApp.",
     tiers: [[1, 1.00], [6, 0.90], [16, 0.75], [31, 0.70], [51, 0.65], [101, 0.60]] },
-  { id: "photocard", cat: "photocards", name: "Photocards personalizados", unit: "photocard", popular: true, images: [],
+  { id: "photocard", cat: "photocards", name: "Photocards personalizados", unit: "photocard", popular: true, images: ["assets/images/photocard1.webp"],
     short: "Photocards com a sua imagem.",
     desc: "Photocards impressos com a imagem que você escolher.",
     paper: "Papel fotográfico.", custom: "Combine os detalhes da arte pelo WhatsApp.",
