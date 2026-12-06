@@ -14,7 +14,7 @@ Abra o `index.html` no navegador. Se preferir um servidor local: `python3 -m htt
 `js/products.js`. Cada produto tem `tiers: [[quantidade mínima, preço por unidade em reais], ...]`.
 - Preço único: `tiers: [[1, 2.50]]`
 - Desconto por quantidade: `tiers: [[1, 1.00], [6, 0.90], [16, 0.75]]` (a faixa vale até antes da próxima).
-O desconto é calculado por produto. Não existe desconto geral sobre o carrinho.
+O desconto é calculado por produto. Produtos com `popular: true` aparecem também na faixa compacta “Destaques” (é só um atalho para o cartão no catálogo; não repete calculadora nem botão de compra). Não existe desconto geral sobre o carrinho.
 
 ## 4. Alterar o número do WhatsApp
 `js/config.js` → `whatsapp: "5581999999999"` (DDI + DDD + número, só dígitos).
