@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/images/croc.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/identidade.css?v=2"></head>
+<link rel="stylesheet" href="css/style.css"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 10.4a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.3"/><circle cx="9.5" cy="19.5" r="1"/><circle cx="16.5" cy="19.5" r="1"/></symbol>
@@ -23,13 +23,13 @@
 <header class="top"><a class="logo" href="#inicio" aria-label="JV Impressões — início">JV Impressões</a>
 <button type="button" id="menuBtn" class="btn alt" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
 <nav id="menu" aria-label="Principal"><a href="#catalogo">Produtos</a><a href="#sobre">Sobre</a><a href="#galeria">Galeria</a><a href="#como">Como pedir</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></nav>
-<button type="button" id="cartBtn" class="btn" data-act="cart" aria-label="Abrir carrinho"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg><span class="t">Carrinho</span> <span id="badge" hidden>0</span></button></header>
+<button type="button" id="cartBtn" class="btn alt" data-act="cart" aria-label="Abrir carrinho"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg><span class="t">Carrinho</span> <span id="badge" hidden>0</span></button></header>
 <main>
 <section id="inicio" class="hero"><div class="win"><div class="body">
 <h1>Suas fotos, suas memórias, do seu jeito.</h1>
 <p>Polaroids impressas, photocards personalizados e impressões fotográficas. Veja o preço na hora e finalize pelo WhatsApp.</p>
 <a class="btn" href="#catalogo">Conhecer os produtos</a> <a class="btn alt" href="#como">Como pedir</a></div></div></section>
-<section id="populares" aria-labelledby="t-pop"><h2 class="label" id="t-pop">Mais pedidos</h2><div class="grid" id="popular"></div></section>
+<section id="destaques" aria-labelledby="t-pop"><h2 class="label" id="t-pop">Destaques</h2><ul class="picks" id="picks"></ul></section>
 <section class="promo" aria-labelledby="t-desc"><h2 class="label" id="t-desc">Desconto por quantidade</h2><p>Nas polaroids, quanto maior o pedido, menor o preço de cada uma.</p><ul id="tiersPromo"></ul></section>
 <section id="catalogo" aria-labelledby="t-cat"><h2 class="label" id="t-cat">Catálogo</h2>
 <div class="tools"><label>Buscar produto <input id="search" type="search" placeholder="Ex.: polaroid"></label>
@@ -45,12 +45,12 @@
 <section id="como" aria-labelledby="t-como"><h2 class="label" id="t-como">Como pedir</h2><ol class="steps2">
 <li><b>01</b>Escolha seu produto.</li><li><b>02</b>Defina a quantidade.</li><li><b>03</b>Adicione ao carrinho.</li><li><b>04</b>Finalize pelo WhatsApp.</li><li><b>05</b>Combine os detalhes do pedido.</li></ol></section>
 <section id="faq" aria-labelledby="t-faq"><h2 class="label" id="t-faq">Perguntas frequentes</h2>
-<details><summary>Como faço meu pedido?</summary><p>Escolha os produtos, defina as quantidades, adicione ao carrinho e toque em “Finalizar pedido”. O WhatsApp abre com o pedido pronto para finalizar.</p></details>
-<details><summary>Como envio minhas fotos?</summary><p>Depois de enviar o pedido, o atendimento continua pelo WhatsApp. Combine por lá o envio das imagens.</p></details>
-<details><summary>Quais produtos estão disponíveis?</summary><p>Polaroids, photocards e impressões fotográficas. Todos aparecem no catálogo, com o preço e a calculadora de preço.</p></details>
+<details><summary>Como faço meu pedido?</summary><p>Escolha os produtos, defina as quantidades, adicione ao carrinho e toque em “Finalizar pedido”. O WhatsApp abre com o resumo pronto para enviar.</p></details>
+<details><summary>Como envio minhas fotografias?</summary><p>Depois de enviar o pedido, o atendimento continua pelo WhatsApp. Combine por lá o envio das imagens.</p></details>
+<details><summary>Quais produtos estão disponíveis?</summary><p>Polaroids, photocards e impressões fotográficas. Todos aparecem no catálogo, com preço e calculadora.</p></details>
 <details><summary>Como funcionam os descontos por quantidade?</summary><p>Cada produto tem a sua própria tabela. Nas polaroids, o preço de cada unidade cai conforme a quantidade. Nos demais produtos, o preço é único. Não há desconto geral sobre o carrinho.</p></details>
-<details><summary>Como faço o pagamento?</summary><p>Aceitamos pagamentos em dinheiro e Pix. Escolha a opção que for mais conveniente para você!</p></details>
-<details><summary>Como funciona a retirada?</summary><p>Você pode retirar o pedido diretamente conosco ou combinar um local de entrega. Basta escolher a opção mais conveniente no momento da compra!</p></details>
+<details><summary>Como faço o pagamento?</summary><p><span class="pendente">Pendente de preenchimento</span> Informe aqui as formas de pagamento aceitas.</p></details>
+<details><summary>Como funciona a retirada?</summary><p><span class="pendente">Pendente de preenchimento</span> Informe aqui as opções de retirada ou entrega.</p></details>
 <details><summary>Posso pedir várias imagens diferentes?</summary><p>Sim. A quantidade é o total de unidades do produto. Combine pelo WhatsApp quais imagens vão em cada uma.</p></details></section>
 <section id="contato" class="paper" aria-labelledby="t-con"><h2 class="label" id="t-con">Contato</h2><p>Dúvidas ou pedidos? Fale com a gente.</p><div class="contact" id="contatoLinks"></div></section>
 </main>
@@ -62,5 +62,5 @@
 <button type="button" id="checkout" class="btn" disabled>Finalizar pedido no WhatsApp</button><button type="button" id="clearCart" class="link" hidden>Limpar carrinho</button><button type="button" class="link" data-act="close">Continuar comprando</button></div></div></aside>
 <dialog id="modal" aria-labelledby="mt"><div class="win"><div class="bar"><span>Detalhes</span><button type="button" data-close aria-label="Fechar">×</button></div><div class="body two" id="modalBody"></div></div></dialog>
 <div id="toast" role="status"></div>
-<script src="js/config.js"></script><script src="js/products.js"></script><script src="js/calculator.js"></script><script src="js/cart.js"></script><script src="js/whatsapp.js?v=2"></script><script src="js/main.js"></script>
+<script src="js/config.js"></script><script src="js/products.js"></script><script src="js/calculator.js"></script><script src="js/cart.js"></script><script src="js/whatsapp.js"></script><script src="js/main.js"></script>
 </body></html>
